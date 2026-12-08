@@ -78,10 +78,10 @@
     const [okPush, okMail] = await Promise.all([push, mail]);
     if (okPush || okMail) { location.href = data._next || "/dakujeme.html"; return; }
     const subj = data._subject || "FoxFlow: žiadosť";
-    const mail = "mailto:foxflow.com@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines);
+    const mailto = "mailto:foxflow.com@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines);
     const box = document.createElement("div"); box.className = "form-fallback";
     box.innerHTML = '<h3>Ešte jeden klik 🙏</h3><p>Formulár sa práve nepodarilo odoslať. Pošlite nám to prosím jedným z týchto spôsobov – text je už pripravený:</p>' +
-      '<a class="btn btn-fox" href="' + mail + '">✉️ Poslať e-mailom</a>' +
+      '<a class="btn btn-fox" href="' + mailto + '">✉️ Poslať e-mailom</a>' +
       '<a class="btn" style="border-color:currentColor" href="https://ig.me/m/foxflow.sk" target="_blank" rel="noopener">📸 Napísať na Instagram</a>' +
       '<pre></pre><small>Na Instagram skopírujte text vyššie. Odpovieme do pár hodín.</small>';
     box.querySelector("pre").textContent = lines;
