@@ -74,7 +74,8 @@
       { method: "POST", body: lines + "\nstránka: " + location.pathname }).then(r => r.ok), 12000).catch(() => false);
     // 2) e-mail (Web3Forms -> foxflow.com@gmail.com)
     const payload = Object.fromEntries(Object.entries(data).filter(([k, v]) => !(v instanceof File) && !["_next", "_template", "_honey", "redirect"].includes(k))); payload.subject = data._subject || "FoxFlow: nová žiadosť"; delete payload._subject;
-    const mail = timed(fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+    const fd = new FormData(); Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+    const mail = timed(fetch("https://api.web3forms.com/submit", { method: "POST", body: fd })
       .then(r => r.json()).then(j => j.success === true || j.success === "true"), 12000).catch(() => false);
     const [okPush, okMail] = await Promise.all([push, mail]);
     if (okPush || okMail) { location.href = data._next || "/dakujeme.html"; return; }
