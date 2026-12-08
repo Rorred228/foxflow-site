@@ -29,6 +29,29 @@
     ["c1", "c2", "c3", "c4"].forEach(id => $(id).addEventListener("input", upd)); upd();
   }
 
+  // header shadow on scroll
+  const hdr = document.querySelector(".hdr");
+  if (hdr) { const f = () => hdr.classList.toggle("scrolled", scrollY > 8); addEventListener("scroll", f, { passive: true }); f(); }
+
+  // interactive booking demo
+  const bk = document.getElementById("bk");
+  if (bk) {
+    const sel = {}, go = document.getElementById("bkGo"), feed = document.getElementById("bkFeed"), done = document.getElementById("bkDone");
+    bk.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      sel[g.dataset.k] = b.dataset.v; go.disabled = !(sel.s && sel.d && sel.t);
+    }));
+    go.addEventListener("click", () => {
+      const items = feed.querySelectorAll(".notif");
+      items[0].querySelector("small").textContent = sel.d + " " + sel.t + " · " + sel.s;
+      items.forEach(n => n.classList.remove("in"));
+      items.forEach((n, i) => setTimeout(() => n.classList.add("in"), 250 + i * 700));
+      done.textContent = "✓ Hotovo! Termín " + sel.d + " o " + sel.t + " je rezervovaný. Presne takto to zažijú vaši klienti – a vy nemusíte zdvihnúť telefón.";
+      const hint = document.getElementById("bkHint"); if (hint) hint.hidden = true; done.classList.add("in"); go.textContent = "Rezervovať znova";
+    });
+  }
+
   // demo filter
   const fbtns = document.querySelectorAll("[data-filter]");
   fbtns.forEach(btn => btn.addEventListener("click", () => {
