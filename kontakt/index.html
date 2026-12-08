@@ -62,13 +62,15 @@
       <label>Názov firmy<input name="firma" required autocomplete="organization" placeholder="napr. Kaderníctvo Lúka"></label>
       <label>Instagram alebo web <small>(nepovinné)</small><input name="odkaz" placeholder="@vasafirma"></label>
       <label>E-mail alebo telefón<input name="kontakt" required autocomplete="email" placeholder="kde vám pošleme ukážku"></label>
-      <label>Čo potrebujete?<select name="sluzba"><option>Web s online rezerváciou</option><option>Nový web</option><option>Pripomienky / recenzie</option><option>AI chatbot</option><option>Automatizácia</option><option>Neviem, poraďte mi</option></select></label>
+      <label>Čo potrebujete?<select name="sluzba"><option>Web s online rezerváciou</option><option value="PILOT – web za 0 €">Pilotný program – web za 0 €</option><option>Nový web</option><option>Pripomienky / recenzie</option><option>AI chatbot</option><option>Automatizácia</option><option>Neviem, poraďte mi</option></select></label>
       <label>Mesto<input name="mesto" placeholder="napr. Bratislava"></label>
       <button class="btn btn-fox" type="submit">Poslať a dostať ukážku →</button>
       <small class="gdpr">Údaje použijeme iba na prípravu ukážky a na to, aby sme vás kontaktovali. Nikomu ich neposkytneme a na požiadanie ich vymažeme. <a href="/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></small>
     </form>
   </div>
 </section>
+
+<script>if(/pilot=1/.test(location.search)){const s=document.querySelector("select[name=sluzba]");if(s)s.value="PILOT – web za 0 €";const j=document.querySelector("input[name=_subject]");if(j)j.value="FoxFlow: PILOT – žiadosť o miesto";}</script>
 
 </main>
 <footer class="ftr">
