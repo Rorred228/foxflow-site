@@ -61,7 +61,7 @@
   }));
 
   // contact forms: send in the background (FormSubmit AJAX); if the service is down, show a one-click e-mail / Instagram fallback
-  document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f => f.addEventListener("submit", async ev => {
+  document.querySelectorAll('form[action*="web3forms.com"]').forEach(f => f.addEventListener("submit", async ev => {
     ev.preventDefault();
     const btn = f.querySelector("button[type=submit]"), old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = "Odosielam…"; }
@@ -72,8 +72,9 @@
     // 1) instant lead notification (phone + FoxFlow PC log)
     const push = timed(fetch("https://ntfy.sh/ff-leads-6gt1wdehx2izyb?title=" + encodeURIComponent(data._subject || "FoxFlow: nová žiadosť") + "&tags=fox_face&priority=high",
       { method: "POST", body: lines + "\nstránka: " + location.pathname }).then(r => r.ok), 12000).catch(() => false);
-    // 2) e-mail copy (FormSubmit) – best effort
-    const mail = timed(fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(Object.entries(data).filter(([k, v]) => !(v instanceof File)))) })
+    // 2) e-mail (Web3Forms -> foxflow.com@gmail.com)
+    const payload = Object.fromEntries(Object.entries(data).filter(([k, v]) => !(v instanceof File) && !["_next", "_template", "_honey", "redirect"].includes(k))); payload.subject = data._subject || "FoxFlow: nová žiadosť"; delete payload._subject;
+    const mail = timed(fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
       .then(r => r.json()).then(j => j.success === true || j.success === "true"), 12000).catch(() => false);
     const [okPush, okMail] = await Promise.all([push, mail]);
     if (okPush || okMail) { location.href = data._next || "/dakujeme.html"; return; }
