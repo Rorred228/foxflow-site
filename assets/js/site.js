@@ -60,6 +60,35 @@
     document.querySelectorAll("[data-niche]").forEach(card => card.hidden = !(f === "all" || card.getAttribute("data-niche") === f));
   }));
 
+  // contact forms: send in the background (FormSubmit AJAX); if the service is down, show a one-click e-mail / Instagram fallback
+  document.querySelectorAll('form.form[action*="formsubmit.co"]').forEach(f => f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const btn = f.querySelector("button[type=submit]"), old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Odosielam…"; }
+    const data = Object.fromEntries(new FormData(f).entries());
+    if (data._honey) return;
+    let ok = false;
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
+      const r = await fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), signal: ctl.signal });
+      clearTimeout(tm);
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && (j.success === true || j.success === "true");
+    } catch (e) {}
+    if (ok) { location.href = data._next || "/dakujeme.html"; return; }
+    const lines = Object.entries(data).filter(([k, v]) => !k.startsWith("_") && v).map(([k, v]) => k + ": " + v).join("\n");
+    const subj = data._subject || "FoxFlow: žiadosť";
+    const mail = "mailto:foxflow.com@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines);
+    const box = document.createElement("div"); box.className = "form-fallback";
+    box.innerHTML = '<h3>Ešte jeden klik 🙏</h3><p>Formulár sa práve nepodarilo odoslať. Pošlite nám to prosím jedným z týchto spôsobov – text je už pripravený:</p>' +
+      '<a class="btn btn-fox" href="' + mail + '">✉️ Poslať e-mailom</a>' +
+      '<a class="btn" style="border-color:currentColor" href="https://ig.me/m/foxflow.sk" target="_blank" rel="noopener">📸 Napísať na Instagram</a>' +
+      '<pre></pre><small>Na Instagram skopírujte text vyššie. Odpovieme do pár hodín.</small>';
+    box.querySelector("pre").textContent = lines;
+    f.replaceChildren(box);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }));
+
   // forms: copy to Make (Telegram/Sheets) in the background, then normal submit to FormSubmit
   document.querySelectorAll("form[data-hook]").forEach(f => f.addEventListener("submit", () => {
     try {
