@@ -61,22 +61,22 @@
   }));
 
   // contact forms: send in the background (FormSubmit AJAX); if the service is down, show a one-click e-mail / Instagram fallback
-  document.querySelectorAll('form.form[action*="formsubmit.co"]').forEach(f => f.addEventListener("submit", async ev => {
+  document.querySelectorAll('form[action*="formsubmit.co"]').forEach(f => f.addEventListener("submit", async ev => {
     ev.preventDefault();
     const btn = f.querySelector("button[type=submit]"), old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = "Odosielam…"; }
     const data = Object.fromEntries(new FormData(f).entries());
     if (data._honey) return;
-    let ok = false;
-    try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
-      const r = await fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), signal: ctl.signal });
-      clearTimeout(tm);
-      const j = await r.json().catch(() => ({}));
-      ok = r.ok && (j.success === true || j.success === "true");
-    } catch (e) {}
-    if (ok) { location.href = data._next || "/dakujeme.html"; return; }
-    const lines = Object.entries(data).filter(([k, v]) => !k.startsWith("_") && v).map(([k, v]) => k + ": " + v).join("\n");
+    const lines = Object.entries(data).filter(([k, v]) => !k.startsWith("_") && v && !(v instanceof File)).map(([k, v]) => k + ": " + v).join("\n");
+    const timed = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej("timeout"), ms))]);
+    // 1) instant lead notification (phone + FoxFlow PC log)
+    const push = timed(fetch("https://ntfy.sh/ff-leads-6gt1wdehx2izyb?title=" + encodeURIComponent(data._subject || "FoxFlow: nová žiadosť") + "&tags=fox_face&priority=high",
+      { method: "POST", body: lines + "\nstránka: " + location.pathname }).then(r => r.ok), 12000).catch(() => false);
+    // 2) e-mail copy (FormSubmit) – best effort
+    const mail = timed(fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(Object.entries(data).filter(([k, v]) => !(v instanceof File)))) })
+      .then(r => r.json()).then(j => j.success === true || j.success === "true"), 12000).catch(() => false);
+    const [okPush, okMail] = await Promise.all([push, mail]);
+    if (okPush || okMail) { location.href = data._next || "/dakujeme.html"; return; }
     const subj = data._subject || "FoxFlow: žiadosť";
     const mail = "mailto:foxflow.com@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines);
     const box = document.createElement("div"); box.className = "form-fallback";
