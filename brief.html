@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podklady pre váš web | FoxFlow</title>
+<meta name="description" content="Formulár na podklady pre nový web.">
+<link rel="canonical" href="https://foxflow.sk/brief.html">
+<meta name="theme-color" content="#0E1019">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Podklady pre váš web | FoxFlow">
+<meta property="og:description" content="Formulár na podklady pre nový web.">
+<meta property="og:image" content="https://foxflow.sk/assets/img/og.png">
+<meta property="og:url" content="https://foxflow.sk/brief.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="FoxFlow">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 6 L22 20 H42 L58 6 V30 L32 60 L6 30 Z" fill="#FF6A1A"/><path d="M12 32 L32 54 L52 32 L42 38 L32 44 L22 38 Z" fill="#fff"/><path d="M19 30 L32 40 L45 30" fill="none" stroke="#13151D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Fox<b>Flow</b></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Hlavné menu">
+      <a href="/sluzby/" data-path="/sluzby/">Služby</a>
+      <a href="/ukazky/" data-path="/ukazky/">Ukážky</a>
+      <a href="/cennik/" data-path="/cennik/">Cenník</a>
+      <a href="/o-nas/" data-path="/o-nas/">O nás</a>
+      <a href="/blog/" data-path="/blog/">Blog</a>
+      <a href="/kontakt/" data-path="/kontakt/">Kontakt</a>
+      <a href="/kontakt/" class="btn btn-fox nav-cta">Ukážka zadarmo</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<style>
+.bf{max-width:760px;display:flex;flex-direction:column;gap:18px}
+.bf fieldset{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:14px;margin:0;min-width:0}
+.bf legend{font-family:var(--display);font-weight:800;font-size:20px;padding:0 8px}
+.bf label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.bf label small{font-weight:500;color:var(--muted)}
+.bf input,.bf textarea,.bf select{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);min-width:0}
+.bf textarea{min-height:110px;resize:vertical}
+.bf input:focus,.bf textarea:focus{outline:none;border-color:var(--fox);background:#fff}
+.bf .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.bf .two{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+<div class="head"><div class="eyebrow">Podklady pre web</div><h1 style="font-size:clamp(34px,5vw,56px)">Pošlite nám, čo má byť <em>na vašom webe</em></h1>
+<p class="lead">Zaberie to asi 10 minút. Čo neviete hneď, nechajte prázdne – doplníme spolu. Texty napíšeme za vás.</p></div>
+<form class="bf" method="POST" action="https://formsubmit.co/foxflow.com@gmail.com" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="FoxFlow: podklady pre web (brief)">
+<input type="hidden" name="_next" value="https://foxflow.sk/dakujeme.html">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<fieldset><legend>Firma</legend>
+<div class="two"><label>Názov firmy<input name="firma" required></label><label>Kontaktná osoba<input name="meno" required autocomplete="name"></label></div>
+<div class="two"><label>Telefón<input name="telefon" inputmode="tel" autocomplete="tel"></label><label>E-mail<input name="email" type="email" autocomplete="email"></label></div>
+<label>Adresa prevádzky<input name="adresa" autocomplete="street-address"></label>
+<label>Otváracie hodiny<textarea name="hodiny" placeholder="Po–Pi 9:00–18:00, So 9:00–13:00"></textarea></label>
+<label>Instagram / Facebook / súčasný web <small>(nepovinné)</small><input name="odkazy" placeholder="@vasafirma"></label>
+</fieldset>
+<fieldset><legend>Služby a ceny</legend>
+<label>Služby a ceny <small>(stačí skopírovať cenník alebo napísať v bodoch)</small><textarea name="sluzby" required placeholder="Dámsky strih – 35 € – 60 min&#10;Farbenie – od 55 €"></textarea></label>
+<label>Ako sa majú klienti objednávať?<select name="rezervacia"><option>Online rezervácia termínu</option><option>Formulár / dopyt</option><option>Len telefón / WhatsApp</option><option>Neviem, poraďte</option></select></label>
+</fieldset>
+<fieldset><legend>O vás a štýl</legend>
+<label>Pár slov o vás <small>(čím ste iní, koľko rokov fungujete, pre koho ste)</small><textarea name="o_nas"></textarea></label>
+<label>Farby a štýl <small>(napr. zelená a béžová, minimalisticky, luxusne)</small><input name="styl"></label>
+<label>Weby, ktoré sa vám páčia <small>(nepovinné)</small><input name="inspiracia"></label>
+</fieldset>
+<fieldset><legend>Fotky a logo</legend>
+<label>Logo <small>(nepovinné)</small><input type="file" name="logo" accept="image/*"></label>
+<label>Fotky <small>(odkaz na Google Drive / WeTransfer, alebo ich pošlite na Instagram @foxflow.sk)</small><input name="foto_odkaz"></label>
+<p style="color:var(--muted);font-size:14px">Ak máte fotky len na Instagrame, napíšte – použijeme ich odtiaľ.</p>
+</fieldset>
+<button class="btn btn-fox" type="submit" style="align-self:flex-start">Odoslať podklady →</button>
+<p style="color:var(--muted);font-size:13px">Odoslaním súhlasíte so spracovaním údajov na účel prípravy webu. <a href="/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a></p>
+</form>
+</div></section>
+
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <span class="logo" style="color:#fff">Fox<b>Flow</b></span>
+      <p>Weby s online rezerváciou a automatizácie pre malé firmy na Slovensku.</p>
+      <p><a href="https://www.instagram.com/foxflow.sk/" target="_blank" rel="noopener">Instagram @foxflow.sk</a> · <a href="mailto:foxflow.com@gmail.com">foxflow.com@gmail.com</a></p>
+    </div>
+    <div><h4>Služby</h4><ul><li><a href="/sluzby/#web">Weby</a></li><li><a href="/sluzby/#rezervacie">Online rezervácie</a></li><li><a href="/sluzby/#automatizacie">Automatizácie</a></li><li><a href="/sluzby/#chatbot">AI chatbot</a></li></ul></div>
+    <div><h4>Pre koho</h4><ul><li><a href="/pre-salony.html">Salóny krásy</a></li><li><a href="/pre-autoservisy.html">Autoservisy</a></li><li><a href="/pre-cukrarne-a-kaviarne.html">Cukrárne a kaviarne</a></li><li><a href="/pre-remeselnikov-a-sluzby.html">Remeselníci a služby</a></li></ul></div>
+    <div><h4>FoxFlow</h4><ul><li><a href="/ukazky/">Ukážky</a></li><li><a href="/cennik/">Cenník</a></li><li><a href="/o-nas/">O nás</a></li><li><a href="/blog/">Blog</a></li><li><a href="/kontakt/">Kontakt</a></li></ul></div>
+  </div>
+  <div class="wrap ftr-bottom"><span>© 2026 FoxFlow</span><span><a href="/ochrana-osobnych-udajov.html">Ochrana osobných údajov</a> · <a href="/en/">English</a></span></div>
+</footer>
+<div class="mcta"><a href="https://ig.me/m/foxflow.sk" class="btn ig" target="_blank" rel="noopener" aria-label="Instagram">📸</a><a href="/kontakt/" class="btn btn-fox">Ukážka zadarmo →</a></div>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
