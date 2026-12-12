@@ -312,8 +312,8 @@ details p{padding-bottom:18px;color:var(--ink-2)}
 .hero-grid>*,.split>*,.grid2>*,.grid3>*,.grid4>*,.plans>*,.timeline>*{min-width:0}
 @media (max-width:1020px){
   .burger{display:flex}
-  .menu{position:fixed;inset:72px 0 0 0;background:var(--bg);flex-direction:column;align-items:stretch;padding:20px;gap:4px;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto}
-  .menu.open{transform:none}
+  .menu{position:fixed;top:72px;left:0;right:0;bottom:auto;height:calc(100vh - 72px);height:calc(100dvh - 72px);z-index:45;background:var(--bg);flex-direction:column;align-items:stretch;padding:20px;gap:4px;transform:translateX(100%);transition:transform .25s ease;overflow-y:auto}
+  .menu.open{transform:none}body.menu-open .hdr{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
   .menu a{font-size:20px;padding:14px 12px}
   .menu .nav-cta{margin:12px 0 0;height:54px;justify-content:center}
   .hero-grid,.split,.founder{grid-template-columns:1fr}
