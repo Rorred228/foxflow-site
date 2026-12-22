@@ -65,7 +65,8 @@ var q=new URLSearchParams(location.search);
 $("a").value=q.get("a")||20;if(q.get("d")&&G[q.get("d")])$("d").value=q.get("d");
 $("to").value=q.get("to")||"";$("od").value=q.get("od")||"";$("m").value=q.get("m")||"";
 $("vs").value=q.get("vs")||String(Date.now()).slice(-8);
-var e=new Date();e.setFullYear(e.getFullYear()+1);$("exp").value=e.toISOString().slice(0,10);
+var e=new Date();e.setFullYear(e.getFullYear()+1);$("exp").value=/^\d{4}-\d\d-\d\d$/.test(q.get("exp")||"")?q.get("exp"):e.toISOString().slice(0,10);
+if(q.get("view")){document.querySelector(".card").style.display="none";document.querySelector(".g").style.gridTemplateColumns="1fr";document.querySelector("h1").textContent="Vaša darčeková poukážka";document.title="Darčeková poukážka – Prasa v cukre";document.querySelector(".prev .tip").textContent="Poukážku môžete vytlačiť alebo poslať ďalej. Uplatníte ju v predajni Prasa v cukre v podchode stanice v Prešove, stačí ju ukázať pri pulte.";}
 function rr(x,y,w,h,r,c){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,t,x,y,maxW,lh,maxL){var w=t.split(/\s+/),l="",n=0;for(var i=0;i<w.length;i++){var tt=l?l+" "+w[i]:w[i];if(c.measureText(tt).width>maxW&&l){if(++n>=maxL){c.fillText(l+"…",x,y);return}c.fillText(l,x,y);y+=lh;l=w[i]}else l=tt}if(l)c.fillText(l,x,y)}
 function fmt(s){var p=s.split("-");return p.length==3?(+p[2])+". "+(+p[1])+". "+p[0]:s}

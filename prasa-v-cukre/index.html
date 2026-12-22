@@ -171,8 +171,9 @@ $("pay").onclick=async function(){
   if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err.textContent="Vyplňte prosím vaše meno a e-mail, aby sme vám vedeli poslať poukážku.";err.style.display="block";return}
   if($("hp").value)return;
   var vs=String(Date.now()).slice(-8);
-  var data={_form:FORM,_subject:"Nová poukážka "+amt+" € · VS "+vs,_template:"table",_captcha:"false","Hodnota":amt+" €","Variabilný symbol":vs,"Dizajn":desN,"Pre koho":$("to").value.trim()||"-","Od koho":$("from").value.trim()||"-","Venovanie":$("msg").value.trim()||"-","Kupujúci":name,"E-mail kupujúceho":mail,"Stav":"čaká na platbu – po prijatí platby otvorte odkaz nižšie, stiahnite poukážku a pošlite ju na e-mail kupujúceho"};
-  data["Hotová poukážka (otvoriť po platbe)"]=GEN+"?"+["a="+amt,"d="+des,"vs="+vs,"to="+encodeURIComponent($("to").value.trim()),"od="+encodeURIComponent($("from").value.trim()),"m="+encodeURIComponent($("msg").value.trim())].join("&");
+  var data={_form:FORM,_subject:"Nová poukážka "+amt+" € · VS "+vs,_template:"table",_captcha:"false","Hodnota":amt+" €","Variabilný symbol":vs,"Dizajn":desN,"Pre koho":$("to").value.trim()||"-","Od koho":$("from").value.trim()||"-","Venovanie":$("msg").value.trim()||"-","Kupujúci":name,"E-mail kupujúceho":mail,"Stav":"čaká na platbu"};
+  data._vs=vs;data._buyer=mail;data._a=amt;data._d=des;data._to=$("to").value.trim();data._od=$("from").value.trim();data._m=$("msg").value.trim();
+  data["Poukážka ako obrázok (ak treba ručne)"]=GEN+"?"+["a="+amt,"d="+des,"vs="+vs,"to="+encodeURIComponent($("to").value.trim()),"od="+encodeURIComponent($("from").value.trim()),"m="+encodeURIComponent($("msg").value.trim())].join("&");
   var b=$("pay");b.disabled=true;b.textContent="Odosielam…";
   try{
     try{await post(HOOK,{"Content-Type":"text/plain;charset=utf-8"},data)}
