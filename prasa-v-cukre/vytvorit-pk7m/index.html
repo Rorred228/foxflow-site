@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vytvoriť poukážku – Prasa v cukre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A1A22;--muted:#7D6470;--bg:#FFF4F7;--acc:#A63A50;--line:#F3D9E2}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.w{max-width:1000px;margin:0 auto;padding:20px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+header img{height:46px}
+h1{font-family:Fraunces,serif;font-size:26px}
+.g{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+input,textarea,select{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:15px Inter;color:var(--ink);background:#fff}
+textarea{height:64px;resize:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{width:100%;height:auto;border-radius:16px;box-shadow:0 20px 40px rgba(43,29,22,.2);display:block}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{border:0;border-radius:12px;padding:14px;font:800 16px Inter;cursor:pointer;background:var(--acc);color:#fff}
+button.s{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.tip{font-size:13px;color:var(--muted);margin-top:12px}
+.tip b{color:var(--ink)}
+@media(max-width:760px){.g{grid-template-columns:1fr}.prev{order:-1}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><img src="../logo.png" alt="Prasa v cukre"><h1>Vytvoriť poukážku</h1></header>
+<div class="g">
+  <div class="card">
+    <div class="row">
+      <div><label for="a">Hodnota (€)</label><input id="a" type="number" min="1" value="20"></div>
+      <div><label for="d">Dizajn</label><select id="d"><option value="d1">ružový</option><option value="d2">vianočný červený</option><option value="d3">čokoládový</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="to">Pre koho</label><input id="to" maxlength="30"></div>
+      <div><label for="od">Od koho</label><input id="od" maxlength="30"></div>
+    </div>
+    <label for="m">Venovanie</label><textarea id="m" maxlength="200"></textarea>
+    <div class="row">
+      <div><label for="vs">Číslo objednávky (VS)</label><input id="vs" maxlength="12"></div>
+      <div><label for="exp">Platí do</label><input id="exp" type="date"></div>
+    </div>
+    <p class="tip">Ak ste prišli z e-mailu s objednávkou, všetko je už vyplnené. <b>Poukážku pošlite až po prijatí platby</b> (skontrolujte VS v banke).</p>
+  </div>
+  <div class="prev">
+    <canvas id="c" width="1600" height="1000"></canvas>
+    <div class="btns"><button id="dl">⬇️ Stiahnuť obrázok</button><button id="sh" class="s">📤 Poslať / zdieľať</button></div>
+    <p class="tip">V predajni: zákazník ukáže poukážku, skontrolujete kód a dátum. Uplatnené kódy si môžete odškrtnúť v e-maile s objednávkou.</p>
+  </div>
+</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var G={d1:["#E2557F","#FF9DB8"],d2:["#8E1B2C","#C8323F"],d3:["#3A2420","#7A4B3A"]};
+var logo=new Image();logo.src="../logo.png";
+var q=new URLSearchParams(location.search);
+$("a").value=q.get("a")||20;if(q.get("d")&&G[q.get("d")])$("d").value=q.get("d");
+$("to").value=q.get("to")||"";$("od").value=q.get("od")||"";$("m").value=q.get("m")||"";
+$("vs").value=q.get("vs")||String(Date.now()).slice(-8);
+var e=new Date();e.setFullYear(e.getFullYear()+1);$("exp").value=e.toISOString().slice(0,10);
+function rr(x,y,w,h,r,c){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(c,t,x,y,maxW,lh,maxL){var w=t.split(/\s+/),l="",n=0;for(var i=0;i<w.length;i++){var tt=l?l+" "+w[i]:w[i];if(c.measureText(tt).width>maxW&&l){if(++n>=maxL){c.fillText(l+"…",x,y);return}c.fillText(l,x,y);y+=lh;l=w[i]}else l=tt}if(l)c.fillText(l,x,y)}
+function fmt(s){var p=s.split("-");return p.length==3?(+p[2])+". "+(+p[1])+". "+p[0]:s}
+function draw(){
+  var c=$("c").getContext("2d"),W=1600,H=1000,g=G[$("d").value];
+  c.clearRect(0,0,W,H);c.save();rr(0,0,W,H,60,c);c.clip();
+  var gr=c.createLinearGradient(0,0,W,H);gr.addColorStop(0,g[0]);gr.addColorStop(1,g[1]);c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,255,255,.13)";for(var y=20;y<H;y+=56)for(var x=(y/56%2)*28+20;x<W;x+=56){c.beginPath();c.arc(x,y,3,0,7);c.fill()}
+  c.fillStyle="rgba(255,255,255,.12)";c.beginPath();c.arc(W-90,90,330,0,7);c.fill();
+  c.restore();
+  // logo badge
+  c.fillStyle="#fff";rr(80,80,420,230,40,c);c.fill();
+  if(logo.complete&&logo.naturalWidth){var lw=360,lh=lw*logo.naturalHeight/logo.naturalWidth;c.drawImage(logo,110,80+(230-lh)/2,lw,lh)}
+  c.fillStyle="#fff";c.textBaseline="alphabetic";
+  c.font="700 34px Inter";c.textAlign="right";c.fillText("D A R Č E K O V Á   P O U K Á Ž K A",W-90,140);
+  c.font="800 230px Fraunces";c.fillText(($("a").value||0)+" €",W-90,390);
+  c.textAlign="left";
+  var y=520,to=$("to").value.trim(),od=$("od").value.trim(),m=$("m").value.trim();
+  if(to){c.font="800 70px Fraunces";c.fillText("Pre: "+to,90,y);y+=80}
+  if(od){c.font="500 44px Inter";c.fillText("Od: "+od,90,y);y+=70}
+  if(m){c.font="italic 500 42px Inter";wrap(c,"„"+m+"“",90,y,1200,56,2)}
+  // bottom bar
+  c.fillStyle="rgba(0,0,0,.18)";c.save();rr(0,0,W,H,60,c);c.clip();c.fillRect(0,820,W,180);c.restore();
+  c.fillStyle="#fff";c.font="800 46px Inter";c.fillText("Kód: PVC-"+($("vs").value.trim()||"—"),90,900);
+  c.font="500 32px Inter";c.fillText("Uplatníte v predajni Prasa v cukre · podchod stanice Prešov",90,950);
+  c.textAlign="right";c.font="800 46px Inter";c.fillText("Platí do "+fmt($("exp").value),W-90,900);
+  c.textAlign="left";
+}
+function blob(){return new Promise(function(r){$("c").toBlob(r,"image/png")})}
+function name(){return "poukazka-PVC-"+($("vs").value.trim()||"x")+".png"}
+$("dl").onclick=async function(){var b=await blob(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name();document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)};
+$("sh").onclick=async function(){var b=await blob(),f=new File([b],name(),{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Darčeková poukážka Prasa v cukre"})}catch(e){}}
+  else $("dl").onclick();};
+["a","d","to","od","m","vs","exp"].forEach(function(i){$(i).addEventListener("input",draw)});
+logo.onload=draw;
+Promise.all([document.fonts.load("800 100px Fraunces"),document.fonts.load("800 40px Inter"),document.fonts.load("500 40px Inter")]).then(draw,draw);
+draw();
+</script>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

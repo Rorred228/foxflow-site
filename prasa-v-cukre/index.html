@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darčeková poukážka – Prasa v cukre</title>
+<meta name="description" content="Darčeková poukážka Prasa v cukre – kúpite online, zaplatíte prevodom a poukážka vám príde e-mailom.">
+<meta property="og:title" content="Darčeková poukážka – Prasa v cukre 🐷">
+<meta property="og:description" content="Darujte ružové šťastie. Poukážka 10 – 30 €, príde e-mailom.">
+<meta property="og:image" content="https://foxflow.sk/prasa-v-cukre/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+:root{--ink:#2A1A22;--muted:#7D6470;--bg:#FFF4F7;--card:#fff;--acc:#A63A50;--gold:#E86A92;--line:#F3D9E2}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}.hero>*,.box>*,.owner>*{min-width:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{max-width:1080px;margin:0 auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:24px}
+.logo span{color:var(--acc)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.hero{max-width:1080px;margin:0 auto;padding:20px 20px 10px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-family:Fraunces,serif;font-size:52px;line-height:1.05;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--muted);font-size:18px;margin:16px 0 22px;max-width:480px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600}
+.v{aspect-ratio:1.6;border-radius:22px;padding:26px;color:#fff;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(43,29,22,.25);display:flex;flex-direction:column;justify-content:space-between}
+.v::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.v .t{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.v .n{font-family:Fraunces,serif;font-size:30px;font-weight:800}
+.v .a{font-family:Fraunces,serif;font-size:56px;font-weight:800;line-height:1}
+.v .b{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;opacity:.9}
+.d1{background:linear-gradient(135deg,#E2557F,#FF9DB8)}
+.d2{background:linear-gradient(135deg,#8E1B2C,#C8323F)}
+.d3{background:linear-gradient(135deg,#3A2420,#7A4B3A)}
+.v .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.5px);background-size:26px 26px;opacity:.13}
+main{max-width:1080px;margin:30px auto 60px;padding:0 20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+h2{font-family:Fraunces,serif;font-size:28px;margin-bottom:6px}
+.step{font-weight:700;margin:20px 0 10px;font-size:15px}
+.amts,.des{display:flex;gap:10px;flex-wrap:wrap}
+.amts button,.des button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font:700 17px Inter;cursor:pointer;color:var(--ink)}
+.amts button.on,.des button.on{border-color:var(--acc);background:#FDE7EE}.logo img{height:58px;display:block}
+.des button{width:72px;height:46px;padding:0}.des button.d1{background:linear-gradient(135deg,#E2557F,#FF9DB8)}.des button.d2{background:linear-gradient(135deg,#8E1B2C,#C8323F)}.des button.d3{background:linear-gradient(135deg,#3A2420,#7A4B3A)}.des button.on{outline:3px solid var(--acc);outline-offset:3px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:16px Inter;color:var(--ink);background:#fff}
+textarea{height:80px;resize:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--muted);display:block;margin:10px 0 4px}
+.pay{margin-top:22px;width:100%;background:var(--acc);color:#fff;border:0;border-radius:14px;padding:16px;font:800 18px Inter;cursor:pointer}
+.side{position:sticky;top:20px;align-self:start}
+.how{margin-top:22px;display:grid;gap:10px}
+.how div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.how i{font-style:normal;background:#FDE7EE;color:var(--acc);font-weight:800;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.modal{position:fixed;inset:0;background:rgba(20,16,12,.6);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}
+.mc{background:#fff;border-radius:22px;padding:26px;max-width:440px;width:100%;text-align:center}
+#qr{display:grid;place-items:center;margin:16px auto}
+.small{font-size:13px;color:var(--muted)}
+.ok{display:none}
+.mail{border:1px solid var(--line);border-radius:14px;text-align:left;padding:16px;margin-top:14px;font-size:14px}
+.mail .h{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.owner{margin-top:40px;background:#14161F;color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.owner h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:8px}
+.owner li{margin:6px 0 6px 18px;color:#D7D9E0}
+.tbl{background:#1F222D;border-radius:14px;padding:14px;font-size:14px}
+.tbl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #2E3240}
+.tbl div:last-child{border:0}
+.tag{background:#2E7D4F;border-radius:6px;padding:1px 8px;font-size:12px}
+.tag.u{background:#7A5B1E}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+footer a{color:var(--acc)}
+@media(max-width:820px){.hero .v{display:none}.hero,.box,.owner{grid-template-columns:1fr}.hero h1{font-size:38px}.side{position:static}}
+.pinfo{text-align:left;background:#FFF4F7;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}.pinfo div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}.pinfo div:last-child{border:0}.pinfo b{word-break:break-all}.cp{border:1px solid var(--line);background:#fff;border-radius:8px;font:600 12px Inter;padding:4px 8px;cursor:pointer;margin-left:6px;flex:none}.err{color:#B3261E;font-size:14px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<header><div class="logo"><img src="logo.png" alt="Prasa v cukre"></div><a href="#kupit">Kúpiť poukážku →</a></header>
+
+<section class="hero">
+  <div>
+    <h1>Darujte <em>ružové šťastie</em> pod stromček</h1>
+    <p>Poukážka na dražé v čokoláde, cukríky a kornútky, z ktorých sa zakrúti chvostík 🐷 Vyberiete hodnotu, zaplatíte prevodom a poukážka vám príde e-mailom. Uplatníte ju v našej predajni v podchode stanice v Prešove.</p>
+    <div class="pills"><span>🎁 10 – 30 €</span><span>✉️ príde e-mailom</span><span>📅 platnosť 12 mesiacov</span></div>
+  </div>
+  <div class="v d1" id="prev"><div class="snow"></div>
+    <div><div class="t">Darčeková poukážka</div><div class="n">Prasa v cukre</div></div>
+    <div class="a" id="pAmt">20 €</div>
+    <div class="b"><span id="pFor">Pre: Mamu</span><span>platí 12 mesiacov</span></div>
+  </div>
+</section>
+
+<main id="kupit">
+  <div class="box">
+    <div>
+      <h2>Kúpiť poukážku</h2>
+      <div class="step">1. Hodnota</div>
+      <div class="amts" id="amts"><button data-v="10">10 €</button><button data-v="15">15 €</button><button data-v="20" class="on">20 €</button><button data-v="30">30 €</button></div>
+      <div class="step">2. Dizajn</div>
+      <div class="des" id="des"><button class="d1 on" data-d="d1" data-n="ružový" aria-label="ružový"></button><button class="d2" data-d="d2" data-n="vianočný červený" aria-label="vianočný červený"></button><button class="d3" data-d="d3" data-n="čokoládový" aria-label="čokoládový"></button></div>
+      <div class="step">3. Pre koho</div>
+      <div class="row"><div><label for="to">Meno obdarovaného</label><input id="to" value="" placeholder="Mamu" maxlength="30"></div><div><label for="from">Od koho</label><input id="from" placeholder="Janka" maxlength="30"></div></div>
+      <label for="msg">Venovanie (nepovinné)</label><textarea id="msg" maxlength="200" placeholder="Veselé Vianoce 🐷❤️"></textarea>
+      <div class="row"><div><label for="name">Vaše meno</label><input id="name" maxlength="60"></div><div><label for="mail">Váš e-mail (sem príde poukážka)</label><input id="mail" type="email" placeholder="vas@email.sk"></div></div>
+      <input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="pay" id="pay">Objednať za 20 €</button>
+      <p class="err" id="err"></p>
+      <p class="small" style="margin-top:8px">Platba prevodom na účet predajne, bez poplatkov. Poukážku vám pošleme po prijatí platby.</p>
+    </div>
+    <div class="side">
+      <div class="v d1" id="prev2"><div class="snow"></div>
+        <div><div class="t">Darčeková poukážka</div><div class="n">Prasa v cukre</div></div>
+        <div class="a" id="p2Amt">20 €</div>
+        <div class="b"><span id="p2For">Darčeková poukážka</span><span>platí 12 mesiacov</span></div>
+      </div>
+      <div class="how">
+        <div><i>1</i><span>Vyberiete hodnotu a dizajn</span></div>
+        <div><i>2</i><span>Zaplatíte prevodom (QR kód alebo IBAN)</span></div>
+        <div><i>3</i><span>Po prijatí platby vám poukážka príde na e-mail, môžete ju vytlačiť alebo poslať ďalej</span></div>
+        <div><i>4</i><span>V predajni ju ukážete pri pulte (vytlačenú alebo v mobile)</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Prasa v cukre · <a href="mailto:prasavcukre@gmail.com">prasavcukre@gmail.com</a> · <a href="https://prasavcukre.sk/">prasavcukre.sk</a></footer>
+
+<div class="modal" id="m"><div class="mc">
+  <h2 style="font-size:24px">Objednávka prijatá 🎉</h2>
+  <p class="small">Teraz už len zaplaťte. Po prijatí platby vám poukážku pošleme na <b id="mMail"></b>.</p>
+  <div id="qr"></div>
+  <p class="small" id="qrHint">Bankovú aplikáciu otvorte → Platba QR kódom. Alebo zadajte údaje ručne:</p>
+  <div class="pinfo">
+    <div><span>IBAN</span><span><b id="iban"></b><button class="cp" data-c="iban">Kopírovať</button></span></div>
+    <div><span>Suma</span><b id="mAmt"></b></div>
+    <div><span>Variabilný symbol</span><span><b id="vs"></b><button class="cp" data-c="vs">Kopírovať</button></span></div>
+    <div><span>Správa</span><b id="note"></b></div>
+  </div>
+  <button class="pay" onclick="document.getElementById('m').classList.remove('on')">Zavrieť</button>
+</div></div>
+
+<script>
+var IBAN="SK1002000000002885097151", RECIPIENT="Prasa v cukre", HOOK="https://script.google.com/macros/s/AKfycbyW6y_cQhCUPZPVwWvCVhJ8HwhxoowwBgwtB0fVWD9DVgV6ymf5n6F6_H_rSQ6H6yZY/exec", FORM="prasa", MAILTO="prasavcukre@gmail.com", GEN="https://foxflow.sk/prasa-v-cukre/vytvorit-pk7m/";
+var amt=20, des="d1", desN="ružový";
+var $=function(id){return document.getElementById(id)};
+function upd(){
+  var to=$("to").value.trim();
+  ["pAmt","p2Amt"].forEach(function(i){$(i).textContent=amt+" €"});
+  $("pFor").textContent="Pre: "+(to||"Mamu");$("p2For").textContent=to?("Pre: "+to):"Darčeková poukážka";
+  ["prev","prev2"].forEach(function(i){$(i).className="v "+des});
+  $("pay").textContent="Objednať za "+amt+" €";
+}
+$("amts").onclick=function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#amts button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");amt=+b.dataset.v;upd()};
+$("des").onclick=function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#des button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");des=b.dataset.d;desN=b.dataset.n;upd()};
+$("to").oninput=upd;
+document.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){var t=$(b.dataset.c).textContent.replace(/\s/g,"");try{navigator.clipboard.writeText(t);b.textContent="✓"}catch(e){}}});
+function post(url,headers,data){return fetch(url,{method:"POST",headers:headers,body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){if(!j||j.ok===false||j.success==="false"||j.success===false)throw new Error("x");return j})}
+async function qr(vs){
+  $("qr").innerHTML="";
+  try{
+    var m=await import("https://esm.sh/bysquare@2");
+    var s=await m.encode({invoiceId:"PVC"+vs,payments:[{type:1,amount:amt,bankAccounts:[{iban:IBAN}],currencyCode:"EUR",variableSymbol:String(vs),beneficiary:{name:RECIPIENT},paymentNote:"Poukazka "+amt+" EUR"}]});
+    new QRCode($("qr"),{text:s,width:210,height:210,correctLevel:QRCode.CorrectLevel.L});
+    $("qrHint").style.display="";
+  }catch(e){$("qrHint").textContent="Zadajte platbu v bankovej aplikácii:";}
+}
+$("pay").onclick=async function(){
+  var mail=$("mail").value.trim(), name=$("name").value.trim(), err=$("err");
+  err.style.display="none";
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err.textContent="Vyplňte prosím vaše meno a e-mail, aby sme vám vedeli poslať poukážku.";err.style.display="block";return}
+  if($("hp").value)return;
+  var vs=String(Date.now()).slice(-8);
+  var data={_form:FORM,_subject:"Nová poukážka "+amt+" € · VS "+vs,_template:"table",_captcha:"false","Hodnota":amt+" €","Variabilný symbol":vs,"Dizajn":desN,"Pre koho":$("to").value.trim()||"-","Od koho":$("from").value.trim()||"-","Venovanie":$("msg").value.trim()||"-","Kupujúci":name,"E-mail kupujúceho":mail,"Stav":"čaká na platbu – po prijatí platby otvorte odkaz nižšie, stiahnite poukážku a pošlite ju na e-mail kupujúceho"};
+  data["Hotová poukážka (otvoriť po platbe)"]=GEN+"?"+["a="+amt,"d="+des,"vs="+vs,"to="+encodeURIComponent($("to").value.trim()),"od="+encodeURIComponent($("from").value.trim()),"m="+encodeURIComponent($("msg").value.trim())].join("&");
+  var b=$("pay");b.disabled=true;b.textContent="Odosielam…";
+  try{
+    try{await post(HOOK,{"Content-Type":"text/plain;charset=utf-8"},data)}
+    catch(e){await post("https://formsubmit.co/ajax/"+MAILTO,{"Content-Type":"application/json",Accept:"application/json"},data)}
+  }catch(e){
+    b.disabled=false;upd();
+    err.innerHTML="Objednávku sa nepodarilo odoslať. Napíšte nám prosím na <a href=\"mailto:"+MAILTO+"\">"+MAILTO+"</a> alebo na Instagram.";err.style.display="block";return;
+  }
+  b.disabled=false;upd();
+  $("mMail").textContent=mail;$("iban").textContent=IBAN.replace(/(.{4})/g,"$1 ").trim();$("mAmt").textContent=amt.toFixed(2).replace(".",",")+" €";$("vs").textContent=vs;$("note").textContent="Poukážka "+amt+" €";
+  $("m").classList.add("on");qr(vs);
+};
+upd();
+</script>
+<script data-goatcounter="https://foxflow.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
